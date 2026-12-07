@@ -1,71 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Time Table Schedules For 2026</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f7f9">
+<meta name="description" content="Live class status and weekly timetable for the Computer Science department.">
+<title>Computer Science · Class Timetable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="bg-orb orb-one"></div>
-    <div class="bg-orb orb-two"></div>
-    <div class="bg-orb orb-three"></div>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Computer Science timetable home"><span class="brand-mark">CS</span><span><strong>Computer Science</strong><small>Class timetable · 2026</small></span></a>
+  <a class="back-link" href="https://csdept2026.vercel.app/">Department home <span aria-hidden="true">↗</span></a>
+</header>
+<main class="page-shell">
+  <section class="page-heading">
+    <div><p class="eyebrow">Academic schedule</p><h1>Know what’s<br><span>next.</span></h1><p class="intro">A clear view of today’s classes, the next session and the weekly timetable.</p></div>
+    <div class="clock-panel"><span class="clock-label">LOCAL TIME · INDIA</span><time class="current-time" aria-live="off">Loading time…</time><span class="current-date">Loading date…</span></div>
+  </section>
 
-    <div class="petal p1">✦</div>
-    <div class="petal p2">❀</div>
-    <div class="petal p3">✧</div>
-    <div class="petal p4">❀</div>
-    <div class="petal p5">✦</div>
+  <section class="status-grid" aria-label="Live class information">
+    <article class="status-card current-card">
+      <div class="card-topline"><span class="eyebrow">Right now</span><span class="live-indicator"><i></i> Live status</span></div>
+      <p class="status-caption">CURRENT SESSION</p><h2 id="current-period-name">Checking schedule…</h2>
+      <div class="detail-row"><span>Teacher</span><strong id="current-teacher">—</strong></div>
+      <div class="detail-row"><span>Time</span><strong id="current-time-range">—</strong></div>
+      <p class="countdown" id="current-countdown" aria-live="polite">Loading…</p>
+      <div class="progress-track" id="period-progress-container"><div id="period-progress-bar"></div></div>
+    </article>
+    <article class="status-card next-card">
+      <div class="card-topline"><span class="eyebrow">Coming up</span><span class="day-chip" id="next-day-label">—</span></div>
+      <p class="status-caption">NEXT SESSION</p><h2 id="next-period-name">Finding next class…</h2>
+      <div class="detail-row"><span>Teacher</span><strong id="next-teacher">—</strong></div>
+      <div class="detail-row"><span>Time</span><strong id="next-time-range">—</strong></div>
+      <p class="countdown" id="next-countdown">—</p>
+    </article>
+  </section>
 
-    <main class="main-section">
-
-        <section id="current-datetime">
-            <div class="current-date">Loading date...</div>
-            <div class="current-time">Loading time...</div>
-        </section>
-
-        <section class="hero-card">
-            <div class="card-label">Current Status</div>
-            <h1 id="current-period-name">Loading...</h1>
-
-            <div class="info-row">
-                <span>👩‍🏫 Teacher</span>
-                <strong id="current-teacher">Loading...</strong>
-            </div>
-
-            <div class="info-row">
-                <span>⏰ Time</span>
-                <strong id="current-time-range">--</strong>
-            </div>
-
-            <div class="countdown-pill" id="current-countdown">Checking timetable...</div>
-
-            <div id="period-progress-container">
-                <div id="period-progress-bar"></div>
-            </div>
-        </section>
-
-        <section class="next-card">
-            <div class="next-header">
-                <span>Next Period</span>
-                <small id="next-day-label">Today</small>
-            </div>
-
-            <h2 id="next-period-name">Loading...</h2>
-
-            <div class="next-details">
-                <p>👩‍🏫 <strong id="next-teacher">Loading...</strong></p>
-                <p>🕒 <strong id="next-time-range">--</strong></p>
-                <p>🚀 <strong id="next-countdown">--</strong></p>
-            </div>
-        </section>
-
-        <section class="schedule-panel">
-            <div class="schedule-title">Today's Schedule</div>
-            <div id="today-schedule-list"></div>
-        </section>
-    </main>
-
-    <script src="script.js"></script>
+  <section class="schedule-section" aria-labelledby="week-title">
+    <div class="section-heading"><div><p class="eyebrow">Plan your day</p><h2 id="week-title">Weekly timetable</h2></div><p class="section-note">Choose a day to view its periods.</p></div>
+    <div class="day-tabs" id="day-tabs" role="group" aria-label="Choose a day"></div>
+    <div class="schedule-heading"><div><h3 id="selected-day-title">Today's schedule</h3><p id="selected-day-subtitle">Periods and break times</p></div><span class="period-count" id="period-count">—</span></div>
+    <div class="schedule-list" id="today-schedule-list" aria-live="polite"></div>
+  </section>
+  <footer class="page-footer"><span>Computer Science Department</span><span>Keep learning. Keep building.</span></footer>
+</main>
+<script src="script.js"></script>
 </body>
 </html>
